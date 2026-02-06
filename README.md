@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Follow.art — Immersive Scroll Experience
 
-## Getting Started
+An experimental Next.js application showcasing high-end web typography and immersive scroll-driven animations. This project leverages **GSAP** and **Lenis** to create a seamless, cinematic storytelling experience through code.
 
-First, run the development server:
+---
+
+## ✨ Features
+
+- **Smooth Scroll**: Powered by [Lenis](https://github.com/darkroomengineering/lenis) for a luxurious, physics-based scrolling feel.
+- **Dynamic Transforms**: Sections rotate and reveal themselves as you scroll, creating a sense of three-dimensional space.
+- **GSAP ScrollTrigger**: Sophisticated pinning and scrub animations that synchronize visual elements with scroll progress.
+- **Responsive Design**: Tailored layouts for both desktop and mobile using fluid typography and CSS Grid/Flexbox.
+- **Modern Typography**: High-impact headings using *Newsflash BB* and readable body text with *DM Sans*.
+
+---
+
+## 🛠️ Tech Stack
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)
+![Lenis](https://img.shields.io/badge/Lenis-black?style=for-the-badge)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+---
+
+## 📐 Project Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+followart-scroll-animation/
+├── public/              # Static assets (images, etc.)
+├── src/
+│   └── app/
+│       ├── globals.css  # Core styling & design system
+│       ├── layout.js    # Root layout configuration
+│       └── page.js      # Main animation logic & content
+├── package.json         # Dependencies & scripts
+└── README.md            # You are here!
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🎬 Animation Logic
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project utilizes a specific animation pattern in `src/app/page.js`:
 
-## Learn More
+1.  **Container Rotation**: Each section starts with a 30-degree rotation (`transform: rotate(30deg)`) and animates to 0 as it enters the viewport.
+2.  **Pinning Mechanism**: Sections are pinned using `ScrollTrigger.create({ pin: true })`, allowing the next section to stack or slide over it seamlessly.
+3.  **Smooth Sync**: The GSAP ticker is synced with Lenis to ensure frame-perfect animation updates during scrolling.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
+- Node.js 18.x or later
+- npm, yarn, or pnpm
 
-## Deploy on Vercel
+### Installation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Clone the repository:
+   ```bash
+   git clone [your-repo-url]
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) to view the project.
+
+---
+
+## 🎨 Customization
+
+### Changing Colors
+Colors are defined in `src/app/globals.css` using CSS Variables:
+```css
+:root {
+  --base-100: #f4793a; /* Section 1 Background */
+  --base-200: #9c9c9c; /* Section 2 Background */
+  /* ... */
+}
+```
+
+### Adjusting Animations
+Modify the `scrollTrigger` parameters in `src/app/page.js` to change the start/end points or the ease of the rotation.
+
+---
+
+## 📄 License
+
+This project is open-source and available for educational purposes.
