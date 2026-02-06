@@ -1,4 +1,5 @@
 # Follow.art — Immersive Scroll Experience
+<img width="1920" height="1080" alt="Screenshot (239)" src="https://github.com/user-attachments/assets/a12fb3be-d3c1-436f-8d25-24b34e6c9cec" />
 
 An experimental Next.js application showcasing high-end web typography and immersive scroll-driven animations. This project leverages **GSAP** and **Lenis** to create a seamless, cinematic storytelling experience through code.
 
